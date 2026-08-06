@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Test QRIS Modal</title>
+    <style>
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test QRIS Modal</h1>
+    
+    <!-- Modal QRIS -->
+    <div class="modal-overlay" id="qrisModal">
+        <div class="modal">
+            <h2>QRIS Payment</h2>
+            <p>Scan QR Code to pay</p>
+            <button onclick="hideQRISModal()">Close</button>
+            <button onclick="printStruk()">Cetak Struk</button>
+        </div>
+    </div>
+    
+    <!-- Form simulasi -->
+    <form id="orderForm">
+        <div>
+            <label><input type="radio" name="metode_pembayaran" value="tunai" checked> Tunai</label>
+            <label><input type="radio" name="metode_pembayaran" value="qris"> QRIS</label>
+        </div>
+        <button type="submit">Proses Order & Cetak Struk</button>
+    </form>
+    
+    <script>
+        // Fungsi modal
+        function showQRISModal() {
+            console.log('showQRISModal called');
+            document.getElementById('qrisModal').classList.add('show');
+        }
+        
+        function hideQRISModal() {
+            document.getElementById('qrisModal').classList.remove('show');
+        }
+        
+        window.printStruk = function() {
+            console.log('Cetak Struk clicked');
+            alert('Order akan diproses...');
+            document.getElementById('orderForm').submit();
+        };
+        
+        // Handler form
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            const selected = document.querySelector('input[name="metode_pembayaran"]:checked');
+            console.log('Selected payment:', selected.value);
+            
+            if (selected.value === 'qris') {
+                e.preventDefault();
+                showQRISModal();
+            }
+        });
+        
+        console.log('Test script loaded');
+    </script>
+</body>
+</html>
